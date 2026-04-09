@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ero Shake Juice Jinka & Food House</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#119124;color:#333;}
+header{background:linear-gradient(90deg,#ff7f00,#ffb347);color:white;text-align:center;padding:20px;font-size:1.5em;}
+nav{display:flex;justify-content:center;background:#333;flex-wrap:wrap;}
+nav a{color:white;padding:14px 20px;text-decoration:none;font-weight:bold;}
+nav a:hover{background:#ff7f00;color:white;border-radius:5px;}
+.section{padding:30px;text-align:center;}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+.btn{background:#ff7f00;color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;transition:0.3s;}
+.btn:hover{background:#ff9500;}
+#cart-list li,#orders li{background:white;margin:10px;padding:10px;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px;}
+.gallery img{width:100%;border-radius:10px;transition:0.3s;cursor:pointer;}
+.gallery img:hover{transform:scale(1.05);}
+#map iframe{width:100%;height:300px;border-radius:10px;border:0;margin-top:20px;}
+input,select{padding:10px;margin:5px;width:80%;max-width:300px;}
+
+/* Lightbox overlay */
+#lightbox{
+ display:none;
+ position:fixed;
+ top:0; left:0; width:100%; height:100%;
+ background: rgba(0,0,0,0.8);
+ justify-content:center; align-items:center;
+ z-index:9999;
+ flex-direction:column;
+}
+#lightbox img{
+ max-width:90%; max-height:90%;
+ border-radius:10px;
+}
+#lightbox span{
+ position:absolute; top:20px; right:30px; color:white; font-size:2em; cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="text-slider">
+    <div class="slide">🍹Ero Shake Juice Jinka & Food House</div>
+    <div class="slide">• Fresh ትኩስ</div>
+    <div class="slide">• Natural ተፈጥሯዊ</div>
+    <div class="slide">• Delicious ጣፋጭ</div>
+    <div class="slide">• Modern UI ዘመናዊ በይነገጽ</div>
+  </div>
+</header>
+
+<style>
+header{
+  background: linear-gradient(90deg,#ff7f00,#ffb347);
+  padding: 50px 20px;
+  text-align: center;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  border-radius: 10px;
+}
+
+.text-slider{
+  position: relative;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.text-slider .slide{
+  position: absolute;
+  width: 100%;
+  font-size: 2em;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+</style>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".text-slider .slide");
+
+function showSlide(index){
+  slides.forEach((slide,i)=>{
+    slide.style.opacity = i === index ? "1" : "0";
+  });
+}
+
+// Initial display
+showSlide(currentSlide);
+
+// Auto-slide every 5 seconds
+setInterval(()=>{
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}, 5000);
+</script>
+
+<nav>
+<a href="#menu">Juice Menu</a>
+<a href="#food-menu">Food Menu</a>
+<a href="#cart">Cart</a>
+<a href="#gallery">Gallery</a>
+<a href="#map">Delivery Tracker</a>
+<a href="#admin">Admin</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- ===== Juice Menu Section ===== -->
+<section class="section" id="menu">
+<h2>🍹 Juice Menu</h2>
+<div class="menu">
+<div class="card"><h3>Avocado አቮካዶ</h3><p>80 ETB</p><button onclick="addToCart('Avocado',80)" class="btn">Add</button></div>
+<div class="card"><h3>Mango ማንጎ</h3><p>80 ETB</p><button onclick="addToCart('Mango',80)" class="btn">Add</button></div>
+<div class="card"><h3>Pineapple ፒንአፕል</h3><p>80 ETB</p><button onclick="addToCart('Pineapple',80)" class="btn">Add</button></div>
+<div class="card"><h3>Banana ባናና</h3><p>70 ETB</p><button onclick="addToCart('Banana',70)" class="btn">Add</button></div>
+<div class="card"><h3>Papaya ፕአፒያ</h3><p>70 ETB</p><button onclick="addToCart('Papaya',70)" class="btn">Add</button></div>
+<div class="card"><h3>Special Mix ልዩ ድብልቅ</h3><p>100 ETB</p><button onclick="addToCart('Special Mix',100)" class="btn">Add</button></div>
+<div class="card"><h3>Oreo Milkshake ኦሬኦ ሚልክሼክ</h3><p>120 ETB</p><button onclick="addToCart('Oreo Milkshake',120)" class="btn">Add</button></div>
+<div class="card"><h3>Chocolate Juice የቸኮሌት ጭማቂ</h3><p>120 ETB</p><button onclick="addToCart('Chocolate Juice',120)" class="btn">Add</button></div>
+<div class="card"><h3>Lemon Juice ሉመን ጭማቂ</h3><p>60 ETB</p><button onclick="addToCart('Lemon Juice',60)" class="btn">Add</button></div>
+<div class="card"><h3>Strawberry Juice የእንጆሪ ጭማቂ</h3><p>100 ETB</p><button onclick="addToCart('Strawberry',100)" class="btn">Add</button></div>
+</div>
+</section>
+<!-- ===== Image Gallery ===== -->
+<section class="section" id="gallery">
+<h2>📸 Gallery</h2>
+<div class="gallery">
+<img src="https://image2url.com/r2/default/images/1774449924823-9926bfeb-c03b-4e34-91d0-ade66b839406.jfif" alt="Avocado Juice">
+<img src="https://image2url.com/r2/default/images/1774450506286-eac2d235-c1de-4902-a2b9-81be8777cca3.jfif" alt="Mango Juice">
+<img src="https://image2url.com/r2/default/images/1774450280034-3297f30d-41fd-4d1c-83b2-5b002ebdce82.jfif" alt="Pineapple Juice">
+<img src="https://image2url.com/r2/default/images/1774450360198-ad512197-d00c-4bf4-abb1-17a4840bbde0.jfif" alt="Special Mix">
+<img src="https://image2url.com/r2/default/images/1774450425055-3eb10cee-688f-498e-8f1e-3e1755e75dd5.jfif" alt="Banana Juice">
+<img src="https://image2url.com/r2/default/images/1774475329793-0063a73c-7a61-4afe-960e-293bb36bcf95.jfif" alt="Papaya Juice">
+<img src="https://image2url.com/r2/default/images/1774472902890-7b546816-1fb9-43eb-81fc-db2e44a662da.jpg" alt="Oreo Milkshake">
+<img src="https://image2url.com/r2/default/images/1774473228842-f382beee-f21f-45ef-ab9f-7ba78dbd39f5.avif" alt="Chocolate Juice">
+<img src="https://image2url.com/r2/default/images/1774473387090-b3ddee7c-429e-4eb7-a1d2-f21656200c54.jfif" alt="Lemon Juice">
+<img src="https://image2url.com/r2/default/images/1774473477609-18527d60-104c-4cc5-88d7-e0db5645a36e.jfif" alt="Strawberry Juice">
+</div>
+</section>
+<!-- ===== Food Menu Section ===== -->
+<section class="section" id="food-menu">
+<h2>🍔 Food Menu</h2>
+<div class="menu">
+<div class="card"><h3>Cheeseburger ቺዝበርገር</h3><p>120 ETB</p><button onclick="addToCart('Cheeseburger',120)" class="btn">Add</button></div>
+<div class="card"><h3>Pizza ፒዛ</h3><p>90 ETB</p><button onclick="addToCart('Pizza Slice',90)" class="btn">Add</button></div>
+<div class="card"><h3>French Fries የድንች ጥብስ</h3><p>50 ETB</p><button onclick="addToCart('French Fries',50)" class="btn">Add</button></div>
+<div class="card"><h3>Sandwich ሳንድዊች</h3><p>70 ETB</p><button onclick="addToCart('Sandwich',70)" class="btn">Add</button></div>
+<div class="card"><h3>Chicken Wings የዶሮ ክንፎች</h3><p>150 ETB</p><button onclick="addToCart('Chicken Wings',150)" class="btn">Add</button></div>
+<div class="card"><h3>Salad ሰላጣ</h3><p>80 ETB</p><button onclick="addToCart('Salad',80)" class="btn">Add</button></div>
+</div>
+</section>
+<!-- ===== Image Gallery ===== -->
+<section class="section" id="gallery">
+<h2>📸 Gallery</h2>
+<div class="gallery">
+<img src="https://user5654.na.imgto.link/public/20260325/oip-8.avif" alt="Cheeseburger">
+<img src="https://user5654.na.imgto.link/public/20260325/rawimage.avif" alt="Pizza Slice">
+<img src="https://user5654.na.imgto.link/public/20260325/oip-9.avif" alt="French Fries">
+<img src="https://user5654.na.imgto.link/public/20260325/oip-10.avif" alt="Sandwich">
+<img src="https://user5654.na.imgto.link/public/20260325/oip-11.avif" alt="Chicken Wings">
+<img src="https://user5654.na.imgto.link/public/20260325/oip-12.avif" alt="Salad">
+</div>
+</section>
+
+<!-- ===== Cart Section ===== -->
+<section class="section" id="cart">
+<h2>🛒 Cart</h2>
+<ul id="cart-list"></ul>
+<h3>Total: <span id="total">0</span> ETB</h3>
+
+<h2>Delivery Info</h2>
+<input id="name" placeholder="Name">
+<input id="address" placeholder="Address">
+<select id="payment">
+<option>Telebirr</option>
+<option>CBE</option>
+<option>Cash</option>
+</select>
+<br><br>
+<button onclick="checkout()" class="btn">Order Now</button>
+</section>
+
+<!-- ===== Delivery Tracker ===== -->
+<section class="section" id="map">
+<h2>📦 Delivery Tracker</h2>
+<iframe src="https://maps.google.com/maps?q=Jinka&t=&z=13&output=embed"></iframe>
+</section>
+
+<!-- ===== Admin Panel ===== -->
+<section class="section" id="admin">
+<h2>🧑‍💼 Admin Panel</h2>
+<input type="password" id="adminPass" placeholder="Enter Password">
+<button onclick="loginAdmin()" class="btn">Login</button>
+<div id="adminPanel" style="display:none">
+<h3>Orders</h3>
+<ul id="orders"></ul>
+<button onclick="clearOrders()" class="btn">Clear Orders</button>
+</div>
+</section>
+
+<!-- ===== Lightbox Overlay ===== -->
+<div id="lightbox">
+ <span onclick="closeLightbox()">&times;</span>
+ <img id="lightbox-img" src="">
+</div>
+<script>
+function sendTelegram(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+
+  // 👉 Cart data (optional if exists)
+  let cartData = localStorage.getItem('shopCart');
+  let cartText = "";
+
+  if(cartData){
+    let cart = JSON.parse(cartData);
+    cart.forEach(item=>{
+      cartText += `${item.name} x${item.qty} = ${item.price * item.qty} ETB\n`;
+    });
+  }
+
+  // 👉 Full message
+  let fullMessage = 
+  `📦 ORDER DELIVERY INFO\n\n` +
+  `👤 Name: ${name}\n` +
+  `📧 Email: ${email}\n` +
+  `📝 Message: ${message}\n\n` +
+  `🛒 Cart Items:\n${cartText}`;
+
+  let username = "@pikalopikalo";
+
+  let url = `https://t.me/pikalopikalo}`;
+
+  window.open(url, "_blank");
+}
+<button onclick="sendTelegram()" 
+style="padding:10px 20px;background:#0088cc;color:#fff;border:none;">
+📩 Send via Telegram
+</button>
+</script>
+<script>
+// ===== Cart System =====
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function saveCart(){ localStorage.setItem("cart",JSON.stringify(cart)); }
+function addToCart(name,price){
+ let item = cart.find(i=>i.name===name);
+ if(item){item.qty++;} else{cart.push({name,price,qty:1});}
+ updateCart();
+}
+function updateCart(){
+ let list=document.getElementById("cart-list"); list.innerHTML="";
+ let total=0;
+ cart.forEach((item,i)=>{
+  total+=item.price*item.qty;
+  let li=document.createElement("li");
+  li.innerHTML=`${item.name} x${item.qty} <button onclick="changeQty(${i},1)">+</button> <button onclick="changeQty(${i},-1)">-</button> <button onclick="removeItem(${i})">❌</button>`;
+  list.appendChild(li);
+ });
+ document.getElementById("total").textContent=total;
+ saveCart();
+}
+function changeQty(i,c){ cart[i].qty+=c; if(cart[i].qty<=0) cart.splice(i,1); updateCart(); }
+function removeItem(i){ cart.splice(i,1); updateCart(); }
+
+// ===== Checkout with Telegram Delivery Info =====
+function checkout(){
+ let name=document.getElementById("name").value;
+ let address=document.getElementById("address").value;
+ let payment=document.getElementById("payment").value;
+ if(cart.length===0)return alert("Cart empty");
+ if(!name||!address)return alert("Fill info");
+
+ let msg="Order:%0A";
+ cart.forEach(i=>{ msg+=`${i.name} x${i.qty} = ${i.price*i.qty} ETB%0A`; });
+ let total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ msg+=`Total:${total} ETB%0AName:${name}%0AAddress:${address}%0APayment:${payment}`;
+
+ // Telegram Delivery Info
+ window.open(`https://t.me/pikalopikalo`,'_blank');
+ // Clear cart
+ cart=[]; updateCart();
+}
+
+// ===== Admin =====
+function loginAdmin(){
+ let pass=document.getElementById("adminPass").value;
+ if(pass==="4529"){
+  document.getElementById("adminPanel").style.display="block"; loadOrders();
+ }else{alert("Wrong password!");}
+}
+function loadOrders(){
+ let orders=JSON.parse(localStorage.getItem("orders"))||[]; 
+ let list=document.getElementById("orders"); list.innerHTML="";
+ orders.forEach(o=>{ let li=document.createElement("li"); li.textContent=o; list.appendChild(li); });
+}
+function clearOrders(){ localStorage.removeItem("orders"); loadOrders(); }
+
+window.onload=updateCart;
+
+// ===== Gallery Lightbox with Swipe =====
+let galleryImages = Array.from(document.querySelectorAll(".gallery img"));
+let currentIndex = 0;
+galleryImages.forEach((img, index)=>{
+ img.addEventListener("click", ()=>{
+  currentIndex = index;
+  showLightbox(img.src);
+ });
+});
+function showLightbox(src){
+ let lb = document.getElementById("lightbox");
+ lb.style.display="flex";
+ document.getElementById("lightbox-img").src = src;
+}
+function closeLightbox(){
+ document.getElementById("lightbox").style.display="none";
+}
+let startX = 0;
+let lbImg = document.getElementById("lightbox-img");
+lbImg.addEventListener("touchstart", e => { startX = e.touches[0].clientX; });
+lbImg.addEventListener("touchend", e => {
+ let endX = e.changedTouches[0].clientX;
+ if(endX - startX > 50){ prevImage(); } 
+ else if(startX - endX > 50){ nextImage(); }
+});
+function prevImage(){ currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length; lbImg.src = galleryImages[currentIndex].src; }
+function nextImage(){ currentIndex = (currentIndex + 1) % galleryImages.length; lbImg.src = galleryImages[currentIndex].src; }
+</script>
+</body>
+</html>
+
+<!-- About Section -->
+<section id="about" class="section">
+  <h2>About Ero Shake Juice Jinka & Food House</h2>
+  <p>እሮ ሽክ Juice & Food House የተለያዩ ፍሬዎችና የምግብ አይነቶችን በተፈጥሮ ያዘጋጃል። የተጠቃሚ ተሞክሮ እና አስተማማኝ የሆነ ገጽታ ማሳያ ይሰጣል።</p>
+How do I order?እንዴት ነው የማዝዘው?
+Select product and click Add to Cart. ምርት ይምረጡ እና ጠቅ ያድርጉ ወደ ጋሪ ያክሉ.
+How do I pay?እንዴት ነው የምከፍለው? 
+Use Ethiopian banks or Telebirr payment .How do I receive receipt?እንዴት ነው የተቀመጠው?
+Receipt is generated automatically after payment.ክፍያ ከተፈጸመ በኋላ ደረሰኝ በራስ-ሰር ይፈጠራል።
+<!-- Contact Section -->
+<section id="contact" class="section">
+  <h2>Contact Us</h2>
+  <p>📞 Phone: 0945900829 / 0974786103</p>
+  <p>📧 Email: pikalopikalo4@gmail.com</p>
+  <p>📍 Location: Jinka , Ethiopia</p>
+  <!-- Contact Form -->
+  <form id="contactForm">
+    <input type="text" placeholder="Your Name" required><br>
+    <input type="email" placeholder="Your Email" required><br>
+    <textarea placeholder="Your Message" required></textarea><br>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+
+  <!-- Telegram / WhatsApp Contact Buttons -->
+  <div style="margin-top:20px;">
+    <a href="https://t.me/pikalopikalo" target="_blank" class="btn" style="margin-right:10px;">Telegram</a>
+    <a href="https://wa.me/251945900829" target="_blank" class="btn">WhatsApp</a>
+  </div>
+</section>
+
+<style>
+.section{
+  padding: 50px 20px;
+  text-align: center;
+  background: #f4f4f4;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 900px;
+}
+.section h2{
+  margin-bottom: 20px;
+  color: #ff7f00;
+}
+.section p{
+  font-size: 1.1em;
+  line-height: 1.6em;
+}
+form input, form textarea{
+  width: 80%;
+  max-width: 400px;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+form textarea{
+  height: 100px;
+}
+.btn{
+  background:#ff7f00;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+.btn:hover{
+  background:#ff9500;
+}
+</style>
+
+<script>
+// Simple Contact Form Submission
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Thank you! Your message has been sent.");
+  this.reset();
+});
+</script>
+<footer>
+  <p>© 2026 Ero Shake Juice Jinka | All Rights Reserved</p>
+  <p>Fast Shopping | Secure Payment | Ethiopia</p>
+</footer>
+
+<style>
+.about,.contact,.faq,.admin{
+background:white;
+margin:30px;
+padding:25px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+line-height:1.8;
+}
+
+.about-contact-wrapper{
+padding:20px;
+}
+
+.about h2,.contact h2,.faq h2,.admin h2{
+color:#131921;
+margin-bottom:15px;
+}
+
+.faq h4{
+margin-top:15px;
+color:#333;
+}
+
+footer{
+background:#131921;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+
+@media(max-width:768px){
+.about,.contact,.faq,.admin{
+margin:15px;
+padding:20px;
+}
+}
+</style>
